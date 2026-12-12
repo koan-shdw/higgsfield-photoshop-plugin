@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Finish connecting · Higgsfield Photoshop Plugin</title>
+  <link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Higgsfield Photoshop Plugin · unofficial</p>
+
+    <section id="ok" hidden>
+      <h1>Almost done</h1>
+      <p>Copy this code, go back to Photoshop and paste it into the plugin panel.</p>
+      <textarea id="code" readonly rows="3" spellcheck="false"></textarea>
+      <button id="copy" type="button">Copy code</button>
+      <p id="copied" class="note" hidden>Copied. You can close this tab.</p>
+      <p class="note">The code works once, only for the sign-in you just started, and expires in a few minutes.</p>
+    </section>
+
+    <section id="fail" hidden>
+      <h1>Sign-in didn't finish</h1>
+      <p id="reason"></p>
+      <p class="note">Go back to Photoshop and press Connect to try again.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var code = params.get("code");
+      var state = params.get("state") || "";
+      var error = params.get("error");
+      var detail = params.get("error_description");
+
+      // Keep the one-time code out of the address bar and browser history.
+      history.replaceState(null, "", location.pathname);
+
+      if (code) {
+        var field = document.getElementById("code");
+        field.value = code + "~" + state;
+        document.getElementById("ok").hidden = false;
+        field.addEventListener("focus", function () { field.select(); });
+        document.getElementById("copy").addEventListener("click", function () {
+          var done = function () { document.getElementById("copied").hidden = false; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(field.value).then(done, function () {
+              field.select();
+              document.execCommand("copy");
+              done();
+            });
+          } else {
+            field.select();
+            document.execCommand("copy");
+            done();
+          }
+        });
+      } else {
+        document.getElementById("reason").textContent =
+          detail || error || "No sign-in code came back from Higgsfield.";
+        document.getElementById("fail").hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

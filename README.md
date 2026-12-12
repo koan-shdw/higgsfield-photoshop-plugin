@@ -21,7 +21,7 @@ Free and open source (MIT). **This is a community project. It is not made by, af
 - Photoshop 2025 (version 26) or later.
 - A Higgsfield account on a paid plan. Higgsfield only allows connections like this one on paid plans.
 
-Tested on Windows with Photoshop 2027. It uses nothing Windows-specific and should work on macOS, but that has not been tested yet. Reports are welcome.
+This is an early release, tested on Windows with Photoshop 2027 only. Checked there end to end: connecting, editing a whole canvas, editing a selection, using a layer as a reference, and the price line. Written but not yet tried inside Photoshop: adding reference files, several images per request, generating and saving video from the panel, opening a result with no document open, and switching workspace. macOS has not been tried at all. Please report what you find in [Issues](https://github.com/koan-shdw/higgsfield-photoshop-plugin/issues).
 
 ## Install
 
@@ -40,7 +40,7 @@ You only do this once. To disconnect, open the panel menu (⋯) and choose **Sig
 ## Use it
 
 1. Open an image. Optionally make a selection around what you want to change.
-2. Type what you want, pick a model, and press **Generate** (or Ctrl/Cmd+Enter).
+2. Type what you want, pick a model, and press **Generate**.
 3. Keep working. When the result is ready it is placed as a new layer. If you have switched to another document in the meantime, the job waits with a **Place** button.
 
 Things worth knowing:

@@ -334,6 +334,37 @@ async function addSelectionMask(documentId, layerId, box, mask, feather) {
   }
 }
 
+/** The document's current selection, kept so it can be put back after Photoshop clears it. */
+async function snapshotSelection(documentId) {
+  try {
+    const result = await imaging.getSelection({ documentID: documentId });
+    const bounds = plainBounds(result.sourceBounds);
+    if (!bounds) {
+      result.imageData.dispose();
+      return null;
+    }
+    return { imageData: result.imageData, bounds };
+  } catch (error) {
+    return null; // nothing selected
+  }
+}
+
+async function restoreSelection(documentId, snapshot) {
+  if (!snapshot) return;
+  try {
+    await imaging.putSelection({
+      documentID: documentId,
+      imageData: snapshot.imageData,
+      replace: true,
+      targetBounds: { left: snapshot.bounds.left, top: snapshot.bounds.top },
+    });
+  } catch (error) {
+    // Losing the marching ants is a nuisance, not a failure of the placement.
+  } finally {
+    snapshot.imageData.dispose();
+  }
+}
+
 /**
  * Places result images into a document as Smart Objects, sized onto `box` and, when a
  * selection mask was captured, masked to it. Everything is one step in the History panel.
@@ -357,6 +388,8 @@ async function placeResults(options) {
       documentID: documentId,
       name: images.length > 1 ? "Higgsfield results" : "Higgsfield result",
     });
+    // Placing a file and adding a mask both drop the selection; keep whatever is selected now.
+    const selection = await snapshotSelection(documentId);
     try {
       for (let index = 0; index < images.length; index++) {
         const image = images[index];
@@ -400,6 +433,7 @@ async function placeResults(options) {
         if (mask) await addSelectionMask(documentId, layer.id, box, mask, feather);
       }
     } finally {
+      await restoreSelection(documentId, selection);
       await context.hostControl.resumeHistory(suspension);
     }
   });

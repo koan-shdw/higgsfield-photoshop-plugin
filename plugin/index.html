@@ -6,6 +6,7 @@
 </head>
 <body>
   <div id="app">
+    <p id="fatal" class="message error fatal hidden"></p>
 
     <!-- Signed out -->
     <div id="view-signin" class="view hidden">
@@ -81,6 +82,7 @@
       <div class="row">
         <sp-button id="generate" variant="cta" class="wide">Generate</sp-button>
       </div>
+      <span id="estimate" class="hint estimate"></span>
 
       <p id="message" class="message"></p>
       <div id="jobs" class="jobs"></div>
@@ -101,9 +103,9 @@
         <p class="hint block">Higgsfield remembers the workspace for every app connected to your account.</p>
       </div>
       <div class="row">
-        <sp-checkbox id="use-unlimited" size="s">Use my Unlimited allowance when a model has one</sp-checkbox>
+        <sp-checkbox id="use-unlimited" size="s">Use Unlimited where a model has it</sp-checkbox>
       </div>
-      <p class="hint block">With Unlimited, Higgsfield makes one image per request.</p>
+      <p class="hint block">Spends your Unlimited allowance instead of credits. Higgsfield then makes one image per request.</p>
       <div class="row">
         <sp-action-button id="reload-models">Reload models</sp-action-button>
       </div>
@@ -115,6 +117,9 @@
       </div>
       <div class="row">
         <sp-action-button id="sign-out">Sign out</sp-action-button>
+      </div>
+      <div id="reload-panel-row" class="row hidden">
+        <sp-action-button id="reload-panel">Reload panel (debug)</sp-action-button>
       </div>
       <p id="menu-message" class="message"></p>
       <p id="about" class="hint block"></p>
@@ -134,6 +139,7 @@
     </div>
 
   </div>
+  <script src="boot.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

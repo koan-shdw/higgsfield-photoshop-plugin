@@ -1,7 +1,7 @@
 {
   "id": "higgsfield-photoshop-plugin",
   "name": "Higgsfield Photoshop Plugin (unofficial)",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "main": "index.html",
   "host": {
     "app": "PS",

@@ -31,8 +31,8 @@ Tested on Windows with Photoshop 2027. It uses nothing Windows-specific and shou
 
 ## Connect your account
 
-1. Press **Connect Higgsfield** in the panel. Your browser opens Higgsfield's own sign-in page.
-2. Approve the request. The browser then shows a short code.
+1. Press **Connect Higgsfield** in the panel. Photoshop asks whether the plugin may open a web address; choose **Allow**. Your browser opens Higgsfield's own sign-in page.
+2. Press **Continue** there. Higgsfield labels the plugin an "unverified app" because it is a community project. The browser then shows a short code.
 3. Copy the code, paste it into the panel and press **Finish connecting**.
 
 You only do this once. To disconnect, open the panel menu (⋯) and choose **Sign out**.

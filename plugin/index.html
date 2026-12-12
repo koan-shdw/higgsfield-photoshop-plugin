@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Signed out -->
+    <div id="view-signin" class="view hidden">
+      <div class="brand">
+        <span class="brand-name">Higgsfield for Photoshop</span>
+        <span class="brand-tag">unofficial</span>
+      </div>
+      <div id="signin-start">
+        <p class="text">Connect your Higgsfield account to generate and edit images here. Generations use your own plan and credits.</p>
+        <sp-button id="connect" variant="cta">Connect Higgsfield</sp-button>
+      </div>
+      <div id="signin-finish" class="hidden">
+        <p class="text">1. Approve the request in your browser.</p>
+        <p class="text">2. Copy the code it shows and paste it here.</p>
+        <textarea id="signin-code" class="code-input" placeholder="Paste the code"></textarea>
+        <div class="row">
+          <sp-button id="signin-submit" variant="cta">Finish connecting</sp-button>
+        </div>
+        <div class="row">
+          <sp-action-button id="signin-reopen" quiet>Open the browser again</sp-action-button>
+          <sp-action-button id="signin-cancel" quiet>Cancel</sp-action-button>
+        </div>
+      </div>
+      <p id="signin-message" class="message"></p>
+    </div>
+
+    <!-- Main panel -->
+    <div id="view-main" class="view hidden">
+      <div class="topbar">
+        <div class="tabs">
+          <div id="tab-image" class="tab tab-active">Image</div>
+          <div id="tab-video" class="tab">Video</div>
+        </div>
+        <div class="spacer"></div>
+        <span id="credits" class="credits" title="Credits left on your Higgsfield plan"></span>
+        <div id="open-menu" class="icon-button" title="Account and settings">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+        </div>
+      </div>
+
+      <div id="references" class="references hidden"></div>
+
+      <textarea id="prompt" class="prompt" placeholder="Describe the change, or what to make"></textarea>
+
+      <div class="toolbar">
+        <div id="add-image" class="icon-button" title="Add reference images">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+        </div>
+        <div id="add-layer" class="icon-button" title="Use the current layer as a reference">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3l9 5-9 5-9-5 9-5zm-9 9.4l9 5 9-5V15l-9 5-9-5v-2.6z"/></svg>
+        </div>
+        <div id="add-colour" class="icon-button" title="Insert the foreground colour into the prompt">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3c-3 4-6 7.2-6 10.5a6 6 0 0 0 12 0C18 10.2 15 7 12 3z"/></svg>
+        </div>
+        <div id="open-history" class="icon-button" title="Prompt history">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm-1 2v5l4 2.4.9-1.5-3-1.8V8h-1.9z"/></svg>
+        </div>
+        <div class="spacer"></div>
+        <span id="target" class="hint"></span>
+      </div>
+
+      <div class="field">
+        <span class="caption">Model</span>
+        <sp-picker id="model" size="s" class="wide"></sp-picker>
+      </div>
+
+      <div id="options" class="options"></div>
+
+      <div id="send-canvas-row" class="row">
+        <sp-checkbox id="send-canvas" size="s" checked>Send the canvas to the model</sp-checkbox>
+      </div>
+
+      <div class="row">
+        <sp-button id="generate" variant="cta" class="wide">Generate</sp-button>
+      </div>
+
+      <p id="message" class="message"></p>
+      <div id="jobs" class="jobs"></div>
+    </div>
+
+    <!-- Account and settings -->
+    <div id="view-menu" class="view hidden">
+      <div class="topbar">
+        <div id="menu-back" class="icon-button" title="Back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14.7 6.3l-1.4-1.4L6.2 12l7.1 7.1 1.4-1.4L9 12z"/></svg>
+        </div>
+        <span class="view-title">Account and settings</span>
+      </div>
+      <p id="account-line" class="text"></p>
+      <div id="workspace-field" class="field hidden">
+        <span class="caption">Workspace</span>
+        <sp-picker id="workspace" size="s" class="wide"></sp-picker>
+        <p class="hint block">Higgsfield remembers the workspace for every app connected to your account.</p>
+      </div>
+      <div class="row">
+        <sp-checkbox id="use-unlimited" size="s">Use my Unlimited allowance when a model has one</sp-checkbox>
+      </div>
+      <p class="hint block">With Unlimited, Higgsfield makes one image per request.</p>
+      <div class="row">
+        <sp-action-button id="reload-models">Reload models</sp-action-button>
+      </div>
+      <div class="row">
+        <sp-action-button id="open-library">Open my Higgsfield library</sp-action-button>
+      </div>
+      <div class="row">
+        <sp-action-button id="open-project">Help and source code</sp-action-button>
+      </div>
+      <div class="row">
+        <sp-action-button id="sign-out">Sign out</sp-action-button>
+      </div>
+      <p id="menu-message" class="message"></p>
+      <p id="about" class="hint block"></p>
+    </div>
+
+    <!-- Prompt history -->
+    <div id="view-history" class="view hidden">
+      <div class="topbar">
+        <div id="history-back" class="icon-button" title="Back">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14.7 6.3l-1.4-1.4L6.2 12l7.1 7.1 1.4-1.4L9 12z"/></svg>
+        </div>
+        <span class="view-title">Prompt history</span>
+        <div class="spacer"></div>
+        <sp-action-button id="history-clear" quiet>Clear</sp-action-button>
+      </div>
+      <div id="history-list" class="history"></div>
+    </div>
+
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

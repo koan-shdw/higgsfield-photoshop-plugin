@@ -5,6 +5,11 @@ const { SignInRequiredError } = require("./oauth.js");
 
 const PROTOCOL_VERSION = "2025-06-18";
 
+/** Only a real AbortSignal may be handed to fetch; older runtimes get a plain flag instead. */
+function fetchSignal(signal) {
+  return typeof AbortSignal !== "undefined" && signal instanceof AbortSignal ? { signal } : {};
+}
+
 class ToolError extends Error {
   constructor(message, tool) {
     super(message);
@@ -80,7 +85,7 @@ function createMcpClient(deps) {
     };
     if (sessionId) headers["Mcp-Session-Id"] = sessionId;
     if (negotiatedVersion) headers["MCP-Protocol-Version"] = negotiatedVersion;
-    return fetch(url, { method: "POST", headers, body: JSON.stringify(message), ...(signal ? { signal } : {}) });
+    return fetch(url, { method: "POST", headers, body: JSON.stringify(message), ...fetchSignal(signal) });
   }
 
   async function send(message, signal) {
@@ -192,4 +197,4 @@ function createMcpClient(deps) {
   return { callTool, listTools, reset };
 }
 
-module.exports = { createMcpClient, readToolResult, parseEventStream, ToolError, PROTOCOL_VERSION };
+module.exports = { createMcpClient, readToolResult, parseEventStream, fetchSignal, ToolError, PROTOCOL_VERSION };

@@ -1,0 +1,12 @@
+{
+  "name": "higgsfield-photoshop-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free, open-source, unofficial Photoshop plugin for generating and editing images through your own Higgsfield account",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "package": "node scripts/package.cjs",
+    "icons": "node scripts/make-icons.cjs"
+  }
+}

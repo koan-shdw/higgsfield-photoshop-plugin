@@ -1,7 +1,7 @@
 // What the plugin asks of Higgsfield, expressed as plain functions over the MCP tools.
 // Nothing here knows about Photoshop, so the same code runs in Node for testing.
 
-const { ToolError } = require("./mcp.js");
+const { ToolError, fetchSignal } = require("./mcp.js");
 
 class CancelledError extends Error {
   constructor() {
@@ -263,7 +263,7 @@ function createHiggsfield(deps) {
       method: slot.method || "PUT",
       headers: { "Content-Type": slot.content_type || contentType },
       body,
-      ...(signal ? { signal } : {}),
+      ...fetchSignal(signal),
     });
     if (!response.ok) {
       throw new Error(`Uploading the image to Higgsfield failed (HTTP ${response.status}).`);
